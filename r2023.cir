@@ -1,4 +1,4 @@
-# Ray 2023 circuit parameters but with R = 371
+# flux qubit circuit parameters for Ray 2023
 .param TEMP = 0.85
 .param CAPv = 4n
 .param Rv = 371
