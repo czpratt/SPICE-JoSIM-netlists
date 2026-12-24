@@ -63,8 +63,8 @@ Kdc2 Ld2 L2 Kv
 
 # for calculating works
 .print devi Ix
-.print devv L1
-.print devv L2
+.print devv Lx1
+.print devv Lx2
 
 # phase plotting
 .print devp B1
