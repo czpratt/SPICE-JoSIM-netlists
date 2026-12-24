@@ -1,0 +1,46 @@
+# Exactly matching T2018 protocol
+# JJ parameters are based on HSTP (?) process
+# as well as inferred values from other papers
+.param MAX_IIN = 3.46u
+Iin 0 1 pwl(0 0 3n 0 4n MAX_IIN 7n MAX_IIN 8n 0)
+Lin 1 0 92p
+
+# aqfp
+Lq 2 0 26.3p
+L1 2 3 6.58p
+B1 3 0 jj1 area=1
+L2 4 2 6.58p
+B2 4 0 jj1 area=1
+
+# excitation
+.param MAX_IX = 0.392m
+Ix 0 5 pwl(0 0 1n 0 2n MAX_IX 5n MAX_IX 6n 0)
+Lx1 5 6 26.3p
+Lx2 6 0 26.3p
+
+# bias
+Id 0 7 dc -0.392m
+Ld1 7 8 26.3p
+Ld2 8 0 26.3p
+
+# mutual inductances
+Kinq Lin Lq 0.462
+Kx1 Lx1 L1 0.2
+Kx2 Lx2 L2 0.2
+Kdc1 Ld1 L1 0.2
+Kdc2 Ld2 L2 0.2
+
+# I am dealing with a underdamped JJ, but not that underdamped
+# McCumber parameter \approx 5.84
+.model jj1 jj(rtype=1, cap=0.03p, r0=1k, rN=160, T=4.2, icrit=10u)
+.temp 4.2
+.param dt = 0.2p
+.neb 1/dt
+.tran dt 9n
+
+.print devi Ix
+.print devi Iin
+
+.print devv Lin
+.print devv L1
+.print devv L2

@@ -1,0 +1,71 @@
+# Ray 2023 circuit parameters but with R = 371
+.param TEMP = 0.85
+.param CAPv = 4n
+.param Rv = 371
+.param Icv = 1u
+
+.param L_GEO = 461p
+.param L_DC = 29.1p
+
+.param I_DC = 1.35m
+.param Kv = 0.0254
+
+# flux qubit
+Iin 0 2 pwl(0 0)
+Lq 2 0 L_GEO
+
+L1 2 3 L_DC
+B1 3 0 jj1 area=1
+
+L2 4 2 L_DC
+B2 4 0 jj1 area=1
+
+# smaller barrier, shallower well
+.param MAX_IX = -0.325*I_DC
+
+# about how long it takes to reach steady state for R = 371
+.param p_start = 15000n
+.param bump_time = 30n
+
+.param osc = 4.33n
+.param p_risetime = p_start + osc
+.param p_falltime = p_start + 2*osc
+
+.param p_write = p_start - bump_time
+.param p_end = p_falltime + bump_time
+
+# excitation current
+Ix 0 5 pwl(0 0 p_start 0 p_risetime MAX_IX p_falltime 0)
+Lx1 5 6 L_DC
+Lx2 6 0 L_DC
+
+# dc bias current 
+# using the same current as before, so this has slightly lower barrier
+.param BIAS = 0.725*I_DC
+Id 0 7 dc BIAS
+Ld1 7 8 L_DC
+Ld2 8 0 L_DC
+
+# couplings
+Kx1 Lx1 L1 Kv
+Kx2 Lx2 L2 Kv
+Kdc1 Ld1 L1 Kv
+Kdc2 Ld2 L2 Kv
+
+.param dt = 1p
+
+.model jj1 jj(rtype=1, cap=CAPv, r0=Rv, rN=Rv, T=TEMP, icrit=Icv)
+.neb 1/dt
+.temp TEMP
+
+.param p_step = dt
+.tran dt p_end p_write p_step dst
+
+# for calculating works
+.print devi Ix
+.print devv L1
+.print devv L2
+
+# phase plotting
+.print devp B1
+.print devp B2
