@@ -1,6 +1,4 @@
-# Exactly matching T2018 protocol
-# JJ parameters are based on HSTP (?) process
-# as well as inferred values from other papers
+# Exactly matching T2018 protocol, with JJ parameters are based on HSTP process
 .param MAX_IIN = 3.46u
 Iin 0 1 pwl(0 0 3n 0 4n MAX_IIN 7n MAX_IIN 8n 0)
 Lin 1 0 92p
@@ -30,8 +28,6 @@ Kx2 Lx2 L2 0.2
 Kdc1 Ld1 L1 0.2
 Kdc2 Ld2 L2 0.2
 
-# I am dealing with a underdamped JJ, but not that underdamped
-# McCumber parameter \approx 5.84
 .model jj1 jj(rtype=1, cap=0.03p, r0=1k, rN=160, T=4.2, icrit=10u)
 .temp 4.2
 .param dt = 0.2p
@@ -42,5 +38,5 @@ Kdc2 Ld2 L2 0.2
 .print devi Iin
 
 .print devv Lin
-.print devv L1
-.print devv L2
+.print devv Lx1
+.print devv Lx2
