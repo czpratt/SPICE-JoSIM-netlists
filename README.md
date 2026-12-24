@@ -1,6 +1,6 @@
 # SPICE-JoSIM-netlists
 
-SPICE netlists used for the in-progress work: 
+SPICE netlists used for the manuscript in preparation: 
 **C. Z. Pratt**, K. J. Ray and J. P. Crutchfield. Comparing Langevin and SPICE Simulations of Dynamical Landscape Computing with Superconducting Circuits
 
 For our work, we used JoSIM version 2.6.10: https://joeydelp.github.io/JoSIM/
